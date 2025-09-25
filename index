@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TextiQ Basics - One Page Vignette</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #00CED1 0%, #1E90FF 50%, #6A5ACD 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0066CC 0%, #1E90FF 100%);
+            color: white;
+            padding: 40px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            z-index: 3;
+        }
+
+        .logo img {
+            height: 40px;
+            width: auto;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(-60px) translateY(-60px); }
+        }
+
+        .header h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .content {
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0066CC;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid #1E90FF;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #6A5ACD;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8efff 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 1px solid #e0e7ff;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #1E90FF, #6A5ACD);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .feature-title {
+            font-weight: 700;
+            color: #0066CC;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .feature-description {
+            color: #555;
+            line-height: 1.6;
+        }
+		
+		.clickable {
+			cursor: pointer;
+		}
+
+        .best-practices {
+            grid-column: 1 / -1;
+        }
+
+        .practices-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .practice-item {
+            background: white;
+            padding: 0;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            border: 1px solid #f0f4ff;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+		
+		.practice-item:hover {
+            border-color: #1E90FF;
+            box-shadow: 0 8px 25px rgba(30, 144, 255, 0.15);
+        }
+
+        .practice-header {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .practice-header:hover {
+            background: #f8f9ff;
+        }
+		
+		.practice-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #1E90FF, #6A5ACD);
+            color: white;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+		
+		.practice-title {
+            font-weight: 700;
+            color: #0066CC;
+        }
+
+        .practice-content-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .practice-content-wrapper.expanded {
+            max-height: 200px;
+        }
+
+        .practice-description-dropdown {
+            padding: 0 16px 16px 56px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #f0f4ff;
+        }
+
+        .dropdown-arrow {
+            margin-left: auto;
+            font-size: 1.2rem;
+            color: #1E90FF;
+            transition: transform 0.3s ease;
+        }
+		
+		.dropdown-arrow.rotated {
+            transform: rotate(180deg);
+        }
+		
+		.value-prop-grid {
+            display: grid;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .value-prop-item {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            padding: 0;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #d0e7ff;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .value-prop-header {
+            display: flex;
+            align-items: center;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .value-prop-header:hover {
+            background: rgba(255,255,255,0.6);
+        }
+
+        .value-prop-title {
+            font-weight: 700;
+            color: #0066CC;
+            font-size: 1rem;
+            flex: 1;
+        }
+
+        .value-prop-content-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .value-prop-content-wrapper.expanded {
+            max-height: 150px;
+        }
+
+        .value-prop-description {
+            padding: 0 18px 18px 22px;
+            color: #555;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            border-top: 1px solid #d0e7ff;
+        }
+
+        .workflow-section {
+            grid-column: 1 / -1;
+            margin-top: 20px;
+        }
+
+        .workflow-intro {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f3ff 100%);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #d0e7ff;
+            text-align: center;
+        }
+
+        .workflow-intro h3 {
+            color: #0066CC;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .workflow-intro p {
+            color: #555;
+            font-size: 1rem;
+            line-height: 1.5;
+			max-width: 800px;
+			margin: 0 auto;
+        }
+
+        .workflow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            position: relative;
+        }
+
+        .workflow-stage {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            overflow: hidden;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .workflow-stage:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+        }
+
+        .workflow-header {
+            background: linear-gradient(135deg, #1E90FF 0%, #6A5ACD 100%);
+            color: white;
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .workflow-header:hover {
+            background: linear-gradient(135deg, #0066CC 0%, #5a4fcf 100%);
+        }
+
+        .stage-number {
+            background: rgba(255,255,255,0.2);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .stage-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            flex: 1;
+        }
+
+        .workflow-content-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .workflow-content-wrapper.expanded {
+            max-height: 300px;
+        }
+
+        .workflow-content {
+            padding: 24px;
+            background: #fafbff;
+        }
+
+        .workflow-description {
+            color: #555;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .workflow-arrow {
+            text-align: center;
+            color: #1E90FF;
+            font-size: 1.5rem;
+            margin: -5px 0;
+            opacity: 0.7;
+        }
+
+        .stage-icon {
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+
+        .ai-features {
+            background: linear-gradient(135deg, #1E90FF 0%, #6A5ACD 100%);
+            color: white;
+            padding: 40px 60px;
+            text-align: center;
+        }
+
+        .ai-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .ai-features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .ai-feature:hover {
+            transform: translateY(-3px);
+        }
+
+        .ai-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 1.5rem;
+        }
+
+        .ai-feature-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            font-weight: 700;
+            color: #1E90FF;
+        }
+
+        .info-note {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 12px 16px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            color: #6c757d;
+            font-style: italic;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                padding: 40px 30px;
+                gap: 40px;
+            }
+            .header {
+                padding: 30px 30px;
+            }
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .ai-features {
+                padding: 30px 30px;
+            }
+			.workflow-container {
+                gap: 0;
+            }
+            .workflow-header {
+                padding: 15px 18px;
+            }
+            .workflow-content {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <svg width="130" height="60" viewBox="0 0 130 60" xmlns="http://www.w3.org/2000/svg">
+                    <text x="5" y="35" font-family="Arial, sans-serif" font-size="24" font-weight="normal" fill="white">qualtrics</text>
+                    <text x="100" y="25" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#00D4FF">XM</text>
+                </svg>
+            </div>
+            <h1>TextiQ Basics</h1>
+            <div class="subtitle">Unlock the power of advanced text analytics and AI-driven insights</div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">Why TextiQ?</h2>
+                <div class="info-note">Click on the sections to learn about TextiQ's value</div>
+                <div class="value-prop-grid">
+                    <div class="value-prop-item">
+                        <div class="value-prop-header" onclick="toggleValueProp(this)">
+                            <div class="value-prop-title">Accelerate Time-to-Insight</div>
+                            <div class="dropdown-arrow">▼</div>
+                        </div>
+                        <div class="value-prop-content-wrapper">
+                            <div class="value-prop-description">TextiQ <strong>automates tedious manual coding</strong>, transforming hours of thematic analysis into minutes. This dramatically shortens the research lifecycle and speeds up time to publication.</div>
+                        </div>
+                    </div>
+
+                    <div class="value-prop-item">
+                        <div class="value-prop-header" onclick="toggleValueProp(this)">
+                            <div class="value-prop-title">Uncover Hidden Themes</div>
+                            <div class="dropdown-arrow">▼</div>
+                        </div>
+                        <div class="value-prop-content-wrapper">
+                            <div class="value-prop-description">The platform's AI <strong>identifies topic clusters and connections</strong> that are often missed by the human eye, delivering deeper, higher-quality insights from your qualitative data.</div>
+                        </div>
+                    </div>
+
+                    <div class="value-prop-item">
+                        <div class="value-prop-header" onclick="toggleValueProp(this)">
+                            <div class="value-prop-title">Empower All Researchers</div>
+                            <div class="dropdown-arrow">▼</div>
+                        </div>
+                        <div class="value-prop-content-wrapper">
+                            <div class="value-prop-description">By simplifying complex text and sentiment analysis, TextiQ makes powerful qualitative methods accessible to everyone, <strong>removing the need for specialised skills</strong> and reducing manual error.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">Core Features</h2>
+                <div class="info-note">Click on the boxes for more information</div>
+                
+                <div class="feature-card clickable" onclick="window.open('https://www.qualtrics.com/support/survey-platform/data-and-analysis-module/text-iq/sentiment-analysis/', '_blank')">
+                    <div class="feature-title">Sentiment Analysis</div>
+                    <div class="feature-description">
+                        TextiQ automatically determines the sentiment of each response, intelligently classifying it as <span class="highlight">positive, negative, neutral, or mixed</span> to give you instant insight into customer emotions.
+                    </div>
+                </div>
+
+                <div class="feature-card clickable" onclick="window.open('https://www.qualtrics.com/support/survey-platform/data-and-analysis-module/text-iq/topics-in-text-iq/', '_blank')">
+                    <div class="feature-title">Customisable Topics & Queries</div>
+                    <div class="feature-description">
+                        Create your own topics and queries to focus on specific themes or keywords that matter to your business. Use <span class="highlight">Boolean logic</span> to build complex, precise queries.
+                    </div>
+                </div>
+            </div>
+
+            <div class="best-practices">
+                <h2 class="section-title">Best Practices for Setting Up Topics</h2>
+                <div class="practices-grid">
+                    <div class="practice-item">
+                        <div class="practice-header" onclick="toggleDropdown(this)">
+                            <div class="practice-number">1</div>
+                            <div class="practice-title">Start with Broad Themes</div>
+                            <div class="dropdown-arrow">▼</div>
+                        </div>
+                        <div class="practice-content-wrapper">
+                            <div class="practice-description-dropdown">Begin with general parent topics (like "Customer Service") and then create more specific sub-topics (like "Wait Time").</div>
+                        </div>
+                    </div>
+
+                    <div class="practice-item">
+                        <div class="practice-header" onclick="toggleDropdown(this)">
+                            <div class="practice-number">2</div>
+                            <div class="practice-title">Name Topics Neutrally</div>
+                            <div class="dropdown-arrow">▼</div>
+                        </div>
+                        <div class="practice-content-wrapper">
+                            <div class="practice-description-dropdown">Use unbiased names like "Price" instead of "Expensive" to capture both positive and negative feedback on the same theme.</div>
+                        </div>
+                    </div>
+
+                    <div class="practice-item">
+                        <div class="practice-header" onclick="toggleDropdown(this)">
+                            <div class="practice-number">3</div>
+                            <div class="practice-title">Let Feedback Guide You</div>
+                            <div class="dropdown-arrow">▼</div>
+                        </div>
+                        <div class="practice-content-wrapper">
+                            <div class="practice-description-dropdown">Before you build, check the automatic topic recommendations to see what your respondents are already talking about.</div>
+                        </div>
+                    </div>
+
+                    <div class="practice-item">
+                        <div class="practice-header" onclick="toggleDropdown(this)">
+                            <div class="practice-number">4</div>
+                            <div class="practice-title">Include Synonyms</div>
+                            <div class="dropdown-arrow">▼</div>
+                        </div>
+                        <div class="practice-content-wrapper">
+                            <div class="practice-description-dropdown">Add different words people might use for the same idea (e.g., for "Cost," include "price," "fee," "value," etc.).</div>
+                        </div>
+                    </div>
+
+                    <div class="practice-item">
+                        <div class="practice-header" onclick="toggleDropdown(this)">
+                            <div class="practice-number">5</div>
+                            <div class="practice-title">Check Untagged Responses</div>
+                            <div class="dropdown-arrow">▼</div>
+                        </div>
+                        <div class="practice-content-wrapper">
+                            <div class="practice-description-dropdown">Regularly review comments that don't fit into any topic, as they often reveal new or emerging issues.</div>
+                        </div>
+                    </div>
+
+                    <div class="practice-item">
+                        <div class="practice-header" onclick="toggleDropdown(this)">
+                            <div class="practice-number">6</div>
+                            <div class="practice-title">Always Be Refining</div>
+                            <div class="dropdown-arrow">▼</div>
+                        </div>
+                        <div class="practice-content-wrapper">
+                            <div class="practice-description-dropdown">Your topic model is a living tool. Keep updating it as you collect more data to ensure it stays accurate and relevant.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="workflow-section">
+                <h2 class="section-title">Deploying TextiQ in Your Research Workflow</h2>
+                <div class="workflow-intro">
+                    <h3>A Three-Stage Use Case</h3>
+                    <p>For academics, TextiQ transforms raw text from open-ended questions into structured, analysable insights. Imagine you've surveyed students on remote learning and have hundreds of text responses; this three-stage workflow shows you how to systematically analyse them.</p>
+                </div>
+
+                <div class="workflow-container">
+                    <div class="workflow-stage">
+                        <div class="workflow-header" onclick="toggleWorkflow(this)">
+                            <div class="stage-number">1</div>
+                            <div class="stage-title">Exploration & Discovery</div>
+                            <div class="dropdown-arrow stage-icon">▼</div>
+                        </div>
+                        <div class="workflow-content-wrapper">
+                            <div class="workflow-content">
+                                <p class="workflow-description">This is your first pass to get a high-level overview. Deploy TextiQ immediately after data collection to let its AI automatically detect initial topics and analyse sentiment. This gives you an instant "pulse check" of your dataset, revealing the most frequent concepts and the general tone of the responses before you begin your detailed analysis.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="workflow-arrow">▼</div>
+
+                    <div class="workflow-stage">
+                        <div class="workflow-header" onclick="toggleWorkflow(this)">
+                            <div class="stage-number">2</div>
+                            <div class="stage-title">Refinement & Structuring</div>
+                            <div class="dropdown-arrow stage-icon">▼</div>
+                        </div>
+                        <div class="workflow-content-wrapper">
+                            <div class="workflow-content">
+                                <p class="workflow-description">In this stage, you bring your researcher's intellect to the AI's output. Use TextiQ's tools to clean the data and refine the topics. Merge similar terms (e.g., 'lonely,' 'disconnected,' and 'isolated') into a single, robust theme like "Social Isolation". This transforms the raw text into a structured "codebook" of clear, analytically useful categories that will form the foundation of your findings.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-arrow">▼</div>
+
+                    <div class="workflow-stage">
+                        <div class="workflow-header" onclick="toggleWorkflow(this)">
+                            <div class="stage-number">3</div>
+                            <div class="stage-title">Reporting & Visualisation</div>
+                            <div class="dropdown-arrow stage-icon">▼</div>
+                        </div>
+                        <div class="workflow-content-wrapper">
+                            <div class="workflow-content">
+                                <p class="workflow-description">Once your themes are defined, use TextiQ to communicate your findings. Instantly generate visuals like bar charts or word clouds to place directly into your manuscript or presentation. You can also easily filter responses to find the most powerful, illustrative quotes to support your arguments. This allows you to present compelling, data-driven evidence that strengthens your qualitative narrative with speed and precision.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+        <div class="ai-features">
+            <h2 class="ai-title">AI-Powered Intelligence</h2>
+            <div class="info-note" style="background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.8);">Click on the icons for more information</div>
+            <div class="ai-features-grid">
+                <div class="ai-feature clickable" onclick="window.open('https://www.qualtrics.com/support/common-use-case/analyzing-results/insight-explorer/', '_blank')">
+                    <div class="ai-icon">🔍</div>
+                    <div class="ai-feature-name">Insights Explorer</div>
+                </div>
+                <div class="ai-feature clickable" onclick="window.open('https://www.qualtrics.com/support/vocalize/qualtrics-assist-cx/', '_blank')">
+                    <div class="ai-icon">🎯</div>
+                    <div class="ai-feature-name">Qualtrics Assist</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleDropdown(header) {
+            const contentWrapper = header.nextElementSibling;
+            const arrow = header.querySelector('.dropdown-arrow');
+            
+            contentWrapper.classList.toggle('expanded');
+            arrow.classList.toggle('rotated');
+        }
+
+        function toggleValueProp(header) {
+            const contentWrapper = header.nextElementSibling;
+            const arrow = header.querySelector('.dropdown-arrow');
+            
+            contentWrapper.classList.toggle('expanded');
+            arrow.classList.toggle('rotated');
+        }
+
+        function toggleWorkflow(header) {
+            const contentWrapper = header.nextElementSibling;
+            const arrow = header.querySelector('.dropdown-arrow');
+
+            contentWrapper.classList.toggle('expanded');
+            arrow.classList.toggle('rotated');
+        }
+    </script>
+</body>
+</html>
