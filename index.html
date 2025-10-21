@@ -45,11 +45,6 @@
             z-index: 3;
         }
 
-        .logo img {
-            height: 40px;
-            width: auto;
-        }
-
         .header::before {
             content: '';
             position: absolute;
@@ -163,81 +158,82 @@
         .practices-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 15px;
+            gap: 20px;
             margin-top: 25px;
         }
-
-        .practice-item {
-            background: white;
-            padding: 0;
-            border-radius: 10px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
-            border: 1px solid #f0f4ff;
-            transition: all 0.3s ease;
-            overflow: hidden;
-        }
-		
-		.practice-item:hover {
-            border-color: #1E90FF;
-            box-shadow: 0 8px 25px rgba(30, 144, 255, 0.15);
+        
+        /* --- NEW FLIP CARD STYLES --- */
+        .flip-card {
+            background-color: transparent;
+            height: 180px;
+            perspective: 1000px;
+            cursor: pointer;
         }
 
-        .practice-header {
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-radius: 15px;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
             display: flex;
             align-items: center;
-            padding: 16px;
-            cursor: pointer;
-            transition: all 0.3s ease;
+            justify-content: center;
+            padding: 20px;
         }
 
-        .practice-header:hover {
-            background: #f8f9ff;
+        .flip-card-front {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e6f7ff 100%);
+            border: 1px solid #e0e7ff;
+            flex-direction: column;
         }
-		
-		.practice-number {
+
+        .flip-card-back {
+            background: linear-gradient(135deg, #1E90FF 0%, #6A5ACD 100%);
+            color: white;
+            transform: rotateY(180deg);
+        }
+        
+        .practice-number {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 28px;
-            height: 28px;
+            width: 32px;
+            height: 32px;
             background: linear-gradient(135deg, #1E90FF, #6A5ACD);
             color: white;
             border-radius: 50%;
             font-weight: 700;
-            font-size: 0.9rem;
-            margin-right: 12px;
-            flex-shrink: 0;
+            font-size: 1rem;
+            margin-bottom: 15px;
         }
 		
 		.practice-title {
             font-weight: 700;
+            font-size: 1.1rem;
             color: #0066CC;
         }
-
-        .practice-content-wrapper {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.3s ease;
+        
+        .practice-description {
+            font-size: 0.95rem;
         }
 
-        .practice-content-wrapper.expanded {
-            max-height: 200px;
-        }
-
-        .practice-description-dropdown {
-            padding: 0 16px 16px 56px;
-            color: #666;
-            font-size: 0.9rem;
-            border-top: 1px solid #f0f4ff;
-        }
-
-        .dropdown-arrow {
-            margin-left: auto;
-            font-size: 1.2rem;
-            color: #1E90FF;
-            transition: transform 0.3s ease;
-        }
-		
 		.dropdown-arrow.rotated {
             transform: rotate(180deg);
         }
@@ -280,7 +276,14 @@
         .value-prop-content-wrapper {
             max-height: 0;
             overflow: hidden;
-            transition: max-height 0.3s ease;
+            transition: max-height: 0.3s ease;
+        }
+        
+        .dropdown-arrow {
+            margin-left: auto;
+            font-size: 1.2rem;
+            color: #1E90FF;
+            transition: transform 0.3s ease;
         }
 
         .value-prop-content-wrapper.expanded {
@@ -525,7 +528,6 @@
                             <div class="value-prop-description">TextiQ <strong>automates tedious manual coding</strong>, transforming hours of thematic analysis into minutes. This dramatically shortens the research lifecycle and speeds up time to publication.</div>
                         </div>
                     </div>
-
                     <div class="value-prop-item">
                         <div class="value-prop-header" onclick="toggleValueProp(this)">
                             <div class="value-prop-title">Uncover Hidden Themes</div>
@@ -535,7 +537,6 @@
                             <div class="value-prop-description">The platform's AI <strong>identifies topic clusters and connections</strong> that are often missed by the human eye, delivering deeper, higher-quality insights from your qualitative data.</div>
                         </div>
                     </div>
-
                     <div class="value-prop-item">
                         <div class="value-prop-header" onclick="toggleValueProp(this)">
                             <div class="value-prop-title">Empower All Researchers</div>
@@ -570,71 +571,79 @@
             <div class="best-practices">
                 <h2 class="section-title">Best Practices for Setting Up Topics</h2>
                 <div class="practices-grid">
-                    <div class="practice-item">
-                        <div class="practice-header" onclick="toggleDropdown(this)">
-                            <div class="practice-number">1</div>
-                            <div class="practice-title">Start with Broad Themes</div>
-                            <div class="dropdown-arrow">▼</div>
-                        </div>
-                        <div class="practice-content-wrapper">
-                            <div class="practice-description-dropdown">Begin with general parent topics (like "Customer Service") and then create more specific sub-topics (like "Wait Time").</div>
-                        </div>
-                    </div>
-
-                    <div class="practice-item">
-                        <div class="practice-header" onclick="toggleDropdown(this)">
-                            <div class="practice-number">2</div>
-                            <div class="practice-title">Name Topics Neutrally</div>
-                            <div class="dropdown-arrow">▼</div>
-                        </div>
-                        <div class="practice-content-wrapper">
-                            <div class="practice-description-dropdown">Use unbiased names like "Price" instead of "Expensive" to capture both positive and negative feedback on the same theme.</div>
+                    
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="practice-number">1</div>
+                                <div class="practice-title">Start with Broad Themes</div>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="practice-description">Begin with general parent topics (like "Customer Service") and then create more specific sub-topics (like "Wait Time").</p>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="practice-item">
-                        <div class="practice-header" onclick="toggleDropdown(this)">
-                            <div class="practice-number">3</div>
-                            <div class="practice-title">Let Feedback Guide You</div>
-                            <div class="dropdown-arrow">▼</div>
-                        </div>
-                        <div class="practice-content-wrapper">
-                            <div class="practice-description-dropdown">Before you build, check the automatic topic recommendations to see what your respondents are already talking about.</div>
-                        </div>
-                    </div>
-
-                    <div class="practice-item">
-                        <div class="practice-header" onclick="toggleDropdown(this)">
-                            <div class="practice-number">4</div>
-                            <div class="practice-title">Include Synonyms</div>
-                            <div class="dropdown-arrow">▼</div>
-                        </div>
-                        <div class="practice-content-wrapper">
-                            <div class="practice-description-dropdown">Add different words people might use for the same idea (e.g., for "Cost," include "price," "fee," "value," etc.).</div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="practice-number">2</div>
+                                <div class="practice-title">Name Topics Neutrally</div>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="practice-description">Use unbiased names like "Price" instead of "Expensive" to capture both positive and negative feedback on the same theme.</p>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="practice-item">
-                        <div class="practice-header" onclick="toggleDropdown(this)">
-                            <div class="practice-number">5</div>
-                            <div class="practice-title">Check Untagged Responses</div>
-                            <div class="dropdown-arrow">▼</div>
-                        </div>
-                        <div class="practice-content-wrapper">
-                            <div class="practice-description-dropdown">Regularly review comments that don't fit into any topic, as they often reveal new or emerging issues.</div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="practice-number">3</div>
+                                <div class="practice-title">Let Feedback Guide You</div>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="practice-description">Before you build, check the automatic topic recommendations to see what your respondents are already talking about.</p>
+                            </div>
                         </div>
                     </div>
 
-                    <div class="practice-item">
-                        <div class="practice-header" onclick="toggleDropdown(this)">
-                            <div class="practice-number">6</div>
-                            <div class="practice-title">Always Be Refining</div>
-                            <div class="dropdown-arrow">▼</div>
-                        </div>
-                        <div class="practice-content-wrapper">
-                            <div class="practice-description-dropdown">Your topic model is a living tool. Keep updating it as you collect more data to ensure it stays accurate and relevant.</div>
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="practice-number">4</div>
+                                <div class="practice-title">Include Synonyms</div>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="practice-description">Add different words people might use for the same idea (e.g., for "Cost," include "price," "fee," "value," etc.).</p>
+                            </div>
                         </div>
                     </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="practice-number">5</div>
+                                <div class="practice-title">Check Untagged Responses</div>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="practice-description">Regularly review comments that don't fit into any topic, as they often reveal new or emerging issues.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flip-card" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <div class="practice-number">6</div>
+                                <div class="practice-title">Always Be Refining</div>
+                            </div>
+                            <div class="flip-card-back">
+                                <p class="practice-description">Your topic model is a living tool. Keep updating it as you collect more data to ensure it stays accurate and relevant.</p>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
@@ -709,29 +718,8 @@
     </div>
 
     <script>
-        function toggleDropdown(clickedHeader) {
-            // Find the specific content wrapper related to the clicked header
-            const targetContent = clickedHeader.nextElementSibling;
-            
-            // Get all practice items to check their state
-            const allItems = clickedHeader.closest('.practices-grid').querySelectorAll('.practice-item');
-
-            allItems.forEach(item => {
-                const header = item.querySelector('.practice-header');
-                const content = item.querySelector('.practice-content-wrapper');
-                const arrow = header.querySelector('.dropdown-arrow');
-
-                // If this is not the item we clicked, close it
-                if (content !== targetContent) {
-                    content.classList.remove('expanded');
-                    arrow.classList.remove('rotated');
-                }
-            });
-
-            // Finally, toggle the one we clicked
-            targetContent.classList.toggle('expanded');
-            clickedHeader.querySelector('.dropdown-arrow').classList.toggle('rotated');
-        }
+        // NOTE: The 'toggleDropdown' function has been removed as it is no longer used.
+        // The new flip card animation does not require a complex function.
 
         function toggleValueProp(header) {
             const contentWrapper = header.nextElementSibling;
