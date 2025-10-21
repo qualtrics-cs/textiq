@@ -709,12 +709,28 @@
     </div>
 
     <script>
-        function toggleDropdown(header) {
-            const contentWrapper = header.nextElementSibling;
-            const arrow = header.querySelector('.dropdown-arrow');
+        function toggleDropdown(clickedHeader) {
+            // Find the specific content wrapper related to the clicked header
+            const targetContent = clickedHeader.nextElementSibling;
             
-            contentWrapper.classList.toggle('expanded');
-            arrow.classList.toggle('rotated');
+            // Get all practice items to check their state
+            const allItems = clickedHeader.closest('.practices-grid').querySelectorAll('.practice-item');
+
+            allItems.forEach(item => {
+                const header = item.querySelector('.practice-header');
+                const content = item.querySelector('.practice-content-wrapper');
+                const arrow = header.querySelector('.dropdown-arrow');
+
+                // If this is not the item we clicked, close it
+                if (content !== targetContent) {
+                    content.classList.remove('expanded');
+                    arrow.classList.remove('rotated');
+                }
+            });
+
+            // Finally, toggle the one we clicked
+            targetContent.classList.toggle('expanded');
+            clickedHeader.querySelector('.dropdown-arrow').classList.toggle('rotated');
         }
 
         function toggleValueProp(header) {
